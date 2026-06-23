@@ -1,0 +1,19 @@
+{
+  "skill_name": "learn-pack",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bignas-explicit-nas-connection",
+      "prompt": "/learn-pack ref_paper/bignas.pdf — 把 BigNAS 这篇做成「手算=单元测试」教学包，重点把 sandwich rule 和 inplace distillation 讲清楚，并连到我们仓库的 elastic NAS supernet。",
+      "expected_output": "A learn_bignas/ package at repo root: README.md, 01_*_by_hand.md, 02_*_from_scratch/{generate_data,*_template,check_*,visualize}.py + solution/ + cjkfont.py, a 0N_connection_to_repo.md citing real experiments/elastic/*.py file:line, and a 0M_*/ deeper study with study.py+RESULTS.md. check_*.py --use solution prints ✅; figs/ has rendered PNGs; all prose Chinese; no torch/pywt in the package.",
+      "files": ["ref_paper/bignas.pdf"]
+    },
+    {
+      "id": 1,
+      "name": "numerion-nl-trigger-handcalc",
+      "prompt": "我想彻底搞懂 ref_paper/NUMERION.pdf 这篇的核心思想（把时间序列映射到超复数空间、RHR-MLP、高维超复数捕获更低频），能不能像 learn_cyclenet 那样给我做一个手算 + 从零实现 + 配图的教学包？",
+      "expected_output": "A learn_numerion/ (or similar) package mirroring the exemplars: README.md, 01_*_by_hand.md with hand-calculated hypercomplex multiplication, 02_*_from_scratch/ code module + solution + autograder pinned to the hand-calc numbers, figs/, a connection doc, and a 0M_*/ numerical study (e.g. characteristic-frequency-vs-dimension). check passes on solution; all Chinese; pure numpy/matplotlib.",
+      "files": ["ref_paper/NUMERION.pdf"]
+    }
+  ]
+}

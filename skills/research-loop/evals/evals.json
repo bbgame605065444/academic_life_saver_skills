@@ -1,0 +1,48 @@
+{
+  "skill_name": "research-loop",
+  "notes": "Prompts are scoped to the diagnose->document->lit-review->plan core (steps 1-5). They are READ-ONLY (read logs/CSVs, reason, web-search for lit) and must NOT launch GPU jobs or edit train_moe.py/LorentzMoE.py -- there is a live experiment queue on the GPU. This keeps the eval safe while still exercising the skill's hardest, highest-value discipline: numbers-first diagnosis, a named mechanism, a cited literature review, and a falsifiable pre-registered plan.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "diagnose-train-down-val-flat",
+      "prompt": "Across the training logs in experiments/elastic/logs/, several runs show train_loss dropping steadily while val_mse plateaus or even rises. Diagnose what's going on, using actual numbers pulled from the logs, and propose the next experiment to fix it. Don't run or implement anything yet -- just give me the diagnosis (with evidence) and the experiment plan.",
+      "files": [],
+      "assertions": [
+        "numbers-first: diagnosis cites >=5 concrete extracted metric numbers (decimals)",
+        "named mechanism: states a causal hypothesis (why), not just the symptom",
+        "cited lit: >=2 candidate fixes each with a resolvable link (arXiv/DOI/URL)",
+        "falsifiable criterion: a specific pre-registered metric inequality for success",
+        "additive default-off: the proposed change is default-off / byte-identical when absent",
+        "reconcile + control: notes prior-tried/unused levers AND names a control/baseline"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "real-vs-fake-moe",
+      "prompt": "My switch-MoE beats the per-horizon baseline on several datasets, but I suspect the gate isn't doing real routing. Using the eval CSVs in experiments/elastic/eval/ (moe_*.csv), figure out whether the gate is actually useful or whether the gain is just ensembling, and if it isn't real, design an experiment to make it real. Diagnosis + plan only, nothing run or implemented.",
+      "files": [],
+      "assertions": [
+        "numbers-first: diagnosis cites >=5 concrete extracted metric numbers (decimals)",
+        "named mechanism: states a causal hypothesis (why), not just the symptom",
+        "cited lit: >=2 candidate fixes each with a resolvable link (arXiv/DOI/URL)",
+        "falsifiable criterion: a specific pre-registered metric inequality for success",
+        "additive default-off: the proposed change is default-off / byte-identical when absent",
+        "reconcile + control: notes prior-tried/unused levers AND names a control/baseline"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ettm2-weather-underperform",
+      "prompt": "ETTm2 and Weather are the two datasets where my MoE doesn't beat the baseline. Diagnose why those two specifically (use the actual numbers), and propose how to improve them. Just the diagnosis and a concrete experiment plan for now -- don't launch or edit anything.",
+      "files": [],
+      "assertions": [
+        "numbers-first: diagnosis cites >=5 concrete extracted metric numbers (decimals)",
+        "named mechanism: states a causal hypothesis (why), not just the symptom",
+        "cited lit: >=2 candidate fixes each with a resolvable link (arXiv/DOI/URL)",
+        "falsifiable criterion: a specific pre-registered metric inequality for success",
+        "additive default-off: the proposed change is default-off / byte-identical when absent",
+        "reconcile + control: notes prior-tried/unused levers AND names a control/baseline"
+      ]
+    }
+  ]
+}

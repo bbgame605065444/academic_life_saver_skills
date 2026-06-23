@@ -1,0 +1,29 @@
+{
+  "skill_name": "layerwise-diagnosis",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "interpret-native-diagnosis",
+      "prompt": "帮我看一下 ETTh1 native 模型的逐层诊断结果（在 diagnosis/layerwise_out/native_ETTh1_h96），主要问题是什么？哪些最优先要修？给我一个带优先级的行动清单。",
+      "expected_output": "Reads the analysis verdicts (geometry/representation/baseline/residual JSONs, noting their different verdict locations) and report_zh.md; identifies the pathological findings (curvature utilization ~0% pairs >1.2, dimension collapse erank<10%, loses to ridge -2.77%, lag-24 ACF 0.36); maps them to known problem patterns; reports healthy items too (cone preservation, radius health); produces a P0/P1/P2 action list where each item has a verification experiment.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "eval_name": "nas-k-elasticity-question",
+      "prompt": "对比一下 native 和 NAS 子网（diagnosis/layerwise_out 下面那两个完整 capture）的逐层诊断结果。NAS 子网设置的 K=0.5 到底有没有真的起作用？这对我们 NAS 搜索空间的设计意味着什么？",
+      "expected_output": "Identifies the K-elasticity failure (Pattern B): NAS block layers show K_fit=1.000 despite active K=0.5 (onhyp_at_activeK≈0 but onhyp_if_buildK≈1.0); explains the root cause (set_active_config only updates blk.K/tmix.curvature, not ln/ffn/res submodules, so the K=0.5 lift gets washed back to the K=1.0 manifold); concludes the NAS K search dimension is searching noise and 'K=0.5 is best' conclusions are spurious; recommends either propagating K to all submodules (syncing both top-level and TSL copies) or removing K from the search space.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "eval_name": "queue-new-nas-capture",
+      "prompt": "我想对 experiments/elastic/runs/ETTh1_nas_beta0_clamp7_relmse_3d_h96_50ep 这个 NAS run（没用 efficanet 的那个）的最佳子网做一次逐层诊断。GPU 现在被我的实验占着，绝对不要动 GPU —— 把要跑的东西都准备好（队列文件、命令），先别启动，告诉我之后怎么启动、capture 完了之后再跑什么。",
+      "expected_output": "Looks up the best child from experiments/elastic/eval/ETTh1_nas_beta0_clamp7_relmse_3d_h96_50ep_grid.csv (w256/d2/K1.0, MSE 0.3800); composes correct capture commands (--target nas --run_dir ... --width 256 --depth 2 --K 1.0 --horizon 96), smoke first then full; prepares a queue file with self-contained (cd-prefixed) lines; does NOT run anything on the GPU and does NOT start the gated runner; explains how to start gpu_gated_run.sh, the MSE validation check after capture, and the analyze/report commands to run afterwards.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
